@@ -6,7 +6,8 @@ import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Mail, Shield, Lock, CheckCircle } from 'lucide-react';
-
+import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 // --- Utility Functions ---
 // Merges Tailwind CSS classes without style conflicts.
 function cn(...inputs: ClassValue[]) {
@@ -226,12 +227,14 @@ const ForgotPasswordPage: React.FC = () => {
       console.log("Resending OTP to:", userEmail);
   }
   
+const history = useNavigate();
+
   const handleStartOver = () => {
     emailForm.reset();
     otpForm.reset();
     resetPasswordForm.reset();
     setUserEmail('');
-    setStep('email');
+    history('/login');  // Redirect to /login
   }
 
   return (
@@ -345,9 +348,9 @@ const ForgotPasswordPage: React.FC = () => {
           
           {step !== 'success' && (
             <p className="text-center text-sm text-gray-600">
-              <a href="#" className="font-medium text-black hover:underline">
+              <Link to="/login" className="font-medium text-black hover:underline">
                 &larr; Back to Login
-              </a>
+              </Link>
             </p>
           )}
         </div>
